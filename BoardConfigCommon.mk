@@ -218,15 +218,19 @@ VENDOR_SECURITY_PATCH := 2024-10-01
 
 # Sepolicy
 include device/qcom/sepolicy_vndr/SEPolicy.mk
-include device/lineage/sepolicy/libion/sepolicy.mk
-include device/lineage/sepolicy/libperfmgr/sepolicy.mk
+# Lineage's shared sepolicy. LumineDroid carries the same tree as
+# device/lumine/sepolicy; Android 16 trees have no libion directory (the ion
+# rules are still in AOSP's system/sepolicy there).
+LINEAGE_SEPOLICY_DIR := $(firstword $(wildcard device/lineage/sepolicy device/lumine/sepolicy))
+-include $(LINEAGE_SEPOLICY_DIR)/libion/sepolicy.mk
+include $(LINEAGE_SEPOLICY_DIR)/libperfmgr/sepolicy.mk
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/private
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/public
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
 # Label /proc/sys/vm/dirty_{background_,}bytes for init.rc, unless the ROM's
 # own sepolicy already does (Infinity X and RisingOS do, DerpFest doesn't): a
 # second genfscon for the same path stops the policy build.
-ifeq ($(shell grep -qs 'sys/vm/dirty_bytes' device/lineage/sepolicy/common/private/genfs_contexts && echo yes),)
+ifeq ($(shell grep -qs 'sys/vm/dirty_bytes' $(LINEAGE_SEPOLICY_DIR)/common/private/genfs_contexts && echo yes),)
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor-dirty
 endif
 BUILD_BROKEN_VENDOR_PROPERTY_NAMESPACE := true
