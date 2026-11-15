@@ -35,7 +35,9 @@ TARGET_CPU_VARIANT := cortex-a76
 TARGET_CPU_VARIANT_RUNTIME := cortex-a76
 
 TARGET_2ND_ARCH := arm
-TARGET_2ND_ARCH_VARIANT := armv8-2a
+# Left empty: AOSP's arm combo config fills in the variant it expects for a
+# cortex-a76 (armv8-2a on YAAP, armv8-a on LumineDroid) and rejects the other.
+TARGET_2ND_ARCH_VARIANT :=
 TARGET_2ND_CPU_ABI := armeabi-v7a
 TARGET_2ND_CPU_ABI2 := armeabi
 TARGET_2ND_CPU_VARIANT := cortex-a76
