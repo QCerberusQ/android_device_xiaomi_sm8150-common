@@ -95,7 +95,7 @@ cc_library_static {
         "libhealthd_headers",
     ],
     static_libs: [
-        "android.hardware.health-V5-ndk",
+        "android.hardware.health-V4-ndk",
         "android.hardware.health-translate-ndk",
         "libhealthloop",
         "libminui",
