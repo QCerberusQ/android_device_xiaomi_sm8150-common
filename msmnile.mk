@@ -450,9 +450,16 @@ PRODUCT_PACKAGES += \
     telephony-ext \
     xiaomi-telephony-stub
 
+# Some ROMs' hardware/qcom-caf/common (YAAP) already puts telephony-ext in the
+# boot jars; a second entry installs boot-telephony-ext.art twice and stops kati.
+ifeq ($(TARGET_SKIP_TELEPHONY_EXT_BOOT_JAR),true)
+PRODUCT_BOOT_JARS += \
+    xiaomi-telephony-stub
+else
 PRODUCT_BOOT_JARS += \
     telephony-ext \
     xiaomi-telephony-stub
+endif
 
 # Thermal
 PRODUCT_PACKAGES += \
