@@ -88,21 +88,19 @@ cc_binary {
     // fsgen would add the vendor-only module to the system image's
     // overridden deps, which fails with a missing core variant.
     overrides: ["charger"],
-    defaults: ["libhealth_aidl_common_defaults"],
+    // As android.hardware.health-service.qti: the common defaults plus the
+    // stock charger UI (libhealthd_charger_ui, libhealthd_draw, libminui,
+    // libsuspend, libpng).
+    defaults: ["libhealth_aidl_impl_user"],
     srcs: ["health_main.cpp"],
     include_dirs: [
         "system/core/healthd",
         "system/core/healthd/include",
         "system/core/healthd/include_charger",
     ],
-    // The stock libhealthd_charger_ui / libhealthd_draw come in through
-    // libhealth_aidl_impl.
     static_libs: [
         "libhealth_aidl_impl",
-        "libminui",
-        "libsuspend",
     ],
-    shared_libs: ["libpng"],
     required: ["charger_res_images_vendor"],
     cflags: [
         "-Wall",
