@@ -238,10 +238,6 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.raphael \
     android.hardware.health-service.qti_recovery
 
-# Reactor offline-charging screen
-PRODUCT_PACKAGES += \
-    reactor_charger_res
-
 # Lineage health HAL (bypass charging in XiaomiParts)
 PRODUCT_PACKAGES += \
     vendor.lineage.health-service.default
