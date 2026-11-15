@@ -70,52 +70,13 @@ prebuilt_etc {
     vendor: true,
 }
 
-// The charger UI of system/core/healthd (libhealthd_charger_ui and
-// libhealthd_draw) with the Reactor draw style, built here so system/core
-// can stay unmodified. struct animation and class Charger come from the
-// system/core headers unchanged: libhealth_aidl_impl allocates Charger with
-// that layout.
-cc_library_static {
-    name: "libhealthd_charger_ui_reactor",
-    vendor: true,
-    srcs: [
-        "ui/AnimationParser.cpp",
-        "ui/healthd_draw.cpp",
-        "ui/healthd_draw_reactor.cpp",
-        "ui/healthd_mode_charger.cpp",
-    ],
-    local_include_dirs: ["ui"],
-    include_dirs: [
-        "system/core/healthd",
-        "system/core/healthd/include",
-        "system/core/healthd/include_charger",
-    ],
-    header_libs: [
-        "libbatteryservice_headers",
-        "libhealthd_headers",
-    ],
-    static_libs: [
-        "android.hardware.health-V4-ndk",
-        "android.hardware.health-translate-ndk",
-        "libhealthloop",
-        "libminui",
-        "libsuspend",
-    ],
-    shared_libs: [
-        "libbase",
-        "libcutils",
-        "liblog",
-        "libpng",
-        "libutils",
-    ],
-    cflags: [
-        "-Wall",
-        "-Werror",
-    ],
-}
+// Android 16 (a16-6.12): no Reactor charger UI. It needs the animation and
+// ChargerHealthInfo fields (cur_temp, overheat_file, battery_temp) that only
+// DerpFest's system/core healthd has, and libhealth_aidl_impl allocates
+// Charger with system/core's layout, so the stock UI is used instead.
 
 // android.hardware.health-service.qti (vendor/qcom/opensource/healthd-ext)
-// linked against the charger UI above. Its init services keep the qti
+// linked against the stock charger UI. Its init services keep the qti
 // names (vendor.health-default, vendor.charger) and SELinux domains.
 cc_binary {
     name: "android.hardware.health-service.raphael",
@@ -134,17 +95,15 @@ cc_binary {
         "system/core/healthd/include",
         "system/core/healthd/include_charger",
     ],
-    // libhealthd_charger_ui_reactor first: it defines every symbol of the
-    // stock libhealthd_charger_ui / libhealthd_draw that libhealth_aidl_impl
-    // pulls in, so those archive members are never linked.
+    // The stock libhealthd_charger_ui / libhealthd_draw come in through
+    // libhealth_aidl_impl.
     static_libs: [
-        "libhealthd_charger_ui_reactor",
         "libhealth_aidl_impl",
         "libminui",
         "libsuspend",
     ],
     shared_libs: ["libpng"],
-    required: ["reactor_charger_res"],
+    required: ["charger_res_images_vendor"],
     cflags: [
         "-Wall",
         "-Werror",
