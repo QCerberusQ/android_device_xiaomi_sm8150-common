@@ -195,6 +195,10 @@ RAPHAEL_BUILDS_GAPPS := $(WITH_GAPPS)
 else
 RAPHAEL_BUILDS_GAPPS := $(WITH_GMS)
 endif
+# YAAP keys its GApps variant on TARGET_BUILD_GAPPS.
+ifeq ($(TARGET_BUILD_GAPPS),true)
+RAPHAEL_BUILDS_GAPPS := true
+endif
 # RAPHAEL_SSI_EROFS := true builds system, system_ext and product as erofs
 # (lz4hc, read-only, smaller), as on PenguinOS; vendor and odm already are.
 # Only for builds that ship GApps: nothing is flashed into them later and
