@@ -273,6 +273,11 @@ include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/private
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/public
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
+ifneq ($(TARGET_EXCLUDE_LINEAGE_HALS),true)
+# Lineage health and LiveDisplay HAL clients and the health HAL's sysfs access
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/lineage-hals/private
+BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/lineage-hals/vendor
+endif
 # Label /proc/sys/vm/dirty_{background_,}bytes for init.rc, unless the ROM's
 # own sepolicy already does (Infinity X and RisingOS do, DerpFest doesn't): a
 # second genfscon for the same path stops the policy build.
