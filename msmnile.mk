@@ -265,10 +265,13 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     reactor_charger_res
 
-# Lineage health HAL (bypass charging in XiaomiParts)
+# Lineage health HAL (bypass charging in XiaomiParts). ROMs whose
+# hardware/lineage/interfaces lacks it (YAAP) set TARGET_EXCLUDE_LINEAGE_HALS.
+ifneq ($(TARGET_EXCLUDE_LINEAGE_HALS),true)
 PRODUCT_PACKAGES += \
     vendor.lineage.health-service.default
 $(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/power_supply/battery/charging_enabled)
+endif
 
 # HotwordEnrollement app permissions
 PRODUCT_COPY_FILES += \
@@ -314,6 +317,7 @@ PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
 PRODUCT_PACKAGES += \
     android.hardware.light-service.lineage
 
+ifneq ($(TARGET_EXCLUDE_LINEAGE_HALS),true)
 # LiveDisplay, sdm backend: exposes the panel's QDCM colour modes and picture
 # adjustment through libsdm-disp-vndapis (the sm8150 display blob set). The
 # HAL's sepolicy comes from device/lineage/sepolicy/qcom via SEPolicy.mk.
@@ -335,6 +339,7 @@ PRODUCT_PACKAGES += \
     vendor.lineage.livedisplay-service.sysfs
 $(call soong_config_set_bool,livedisplay_sysfs,enable_se,true)
 $(call soong_config_set_bool,livedisplay_sysfs,enable_af,true)
+endif # !TARGET_EXCLUDE_LINEAGE_HALS
 
 # Media configs
 PRODUCT_PACKAGES += \
