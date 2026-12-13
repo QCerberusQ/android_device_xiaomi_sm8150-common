@@ -499,7 +499,11 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/xiaomi
 
-# Telephony
+# Telephony. ROMs whose hardware/qcom-caf/common already ships the CLO
+# telephony jars and puts telephony-ext in the boot jars (YAAP) set
+# TARGET_PROVIDES_QTI_TELEPHONY_JARS; a second telephony-ext boot jar breaks
+# the build.
+ifneq ($(TARGET_PROVIDES_QTI_TELEPHONY_JARS),true)
 PRODUCT_PACKAGES += \
     ims-ext-common \
     ims_ext_common.xml \
@@ -507,11 +511,16 @@ PRODUCT_PACKAGES += \
     qti_telephony_hidl_wrapper.xml \
     qti-telephony-utils \
     qti_telephony_utils.xml \
-    telephony-ext \
+    telephony-ext
+
+PRODUCT_BOOT_JARS += \
+    telephony-ext
+endif
+
+PRODUCT_PACKAGES += \
     xiaomi-telephony-stub
 
 PRODUCT_BOOT_JARS += \
-    telephony-ext \
     xiaomi-telephony-stub
 
 # Thermal
