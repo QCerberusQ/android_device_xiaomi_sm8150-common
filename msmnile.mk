@@ -100,6 +100,9 @@ PRODUCT_PACKAGES += \
     android.hardware.soundtrigger@2.3-impl \
     sound_trigger.primary.msmnile
 
+# Run the audio HAL as a 64-bit process
+$(call soong_config_set_bool,android_hardware_audio,run_64bit,true)
+
 PRODUCT_PACKAGES += \
     audio.bluetooth.default \
     audio.primary.msmnile \
