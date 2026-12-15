@@ -10,7 +10,6 @@ get_prop(domain, vendor_mesa_prop)
 # only end in an ENOENT on the platform device (KGSL is recognised by its
 # node before this), and an allow would reach isolated apps, which
 # sepolicy_test forbids. Keep the probe out of the audit log instead.
-dontaudit gpu_sphal_domain vendor_sysfs_kgsl:lnk_file read;
 
 # Before falling back to /dev/kgsl-3d0, Mesa's Android EGL platform
 # enumerates DRM devices (drmGetDevices2 on /dev/dri, then stat of
