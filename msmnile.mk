@@ -266,11 +266,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     reactor_charger_res
 
-# Lineage health HAL (bypass charging in XiaomiParts)
-PRODUCT_PACKAGES += \
-    vendor.lineage.health-service.default
-$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/power_supply/battery/charging_enabled)
-
 # HotwordEnrollement app permissions
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/permissions/privapp-permissions-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-hotword.xml
@@ -434,7 +429,7 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/google/interfaces \
     hardware/google/pixel \
     hardware/google/pixel/power-libperfmgr \
-    hardware/lineage/interfaces/power-libperfmgr \
+    hardware/clover/interfaces/power-libperfmgr \
     hardware/qcom-caf/sm8150 \
     vendor/qcom/opensource/usb/etc
 
