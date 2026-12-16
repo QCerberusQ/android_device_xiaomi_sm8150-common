@@ -24,7 +24,6 @@ import android.util.Log;
 
 import org.lineageos.settings.display.HdrBoostUtils;
 import org.lineageos.settings.popupcamera.PopupCameraUtils;
-import org.lineageos.settings.thermal.ThermalUtils;
 
 public class BootCompletedReceiver extends BroadcastReceiver {
 
@@ -36,6 +35,5 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         if (DEBUG) Log.d(TAG, "Received boot completed intent");
         PopupCameraUtils.checkPopupCameraService(context);
         HdrBoostUtils.applyDefault(context);
-        ThermalUtils.startService(context);
     }
 }
