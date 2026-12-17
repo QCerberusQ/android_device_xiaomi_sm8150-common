@@ -313,8 +313,6 @@ PRODUCT_PACKAGES += \
 # LiveDisplay, sdm backend: exposes the panel's QDCM colour modes and picture
 # adjustment through libsdm-disp-vndapis (the sm8150 display blob set). The
 # HAL's sepolicy comes from device/lineage/sepolicy/qcom via SEPolicy.mk.
-PRODUCT_PACKAGES += \
-    vendor.lineage.livedisplay-service.sdm
 
 # No LiveDisplay colour profiles: the colour mode (Settings > Display >
 # Colors) already selects the panel's QDCM mode through SurfaceFlinger. With
@@ -327,10 +325,6 @@ $(call soong_config_set_bool,livedisplay_sdm,enable_dm,false)
 # display's hbm attribute (one of the backend's default SE paths), and
 # anti-flicker (DC dimming) through its dc attribute. Picture adjustment
 # stays with sdm.
-PRODUCT_PACKAGES += \
-    vendor.lineage.livedisplay-service.sysfs
-$(call soong_config_set_bool,livedisplay_sysfs,enable_se,true)
-$(call soong_config_set_bool,livedisplay_sysfs,enable_af,true)
 
 # Media configs
 PRODUCT_PACKAGES += \
