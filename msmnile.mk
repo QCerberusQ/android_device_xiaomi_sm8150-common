@@ -478,6 +478,7 @@ PRODUCT_PACKAGES += \
     init.qcom.usb.sh \
     init.qti.chg_policy.sh \
     init.qti.dcvs.sh \
+    init.vbmeta_digest.sh \
     usb_compositions.conf
 
 PRODUCT_PACKAGES += \
@@ -487,6 +488,7 @@ PRODUCT_PACKAGES += \
     init.qcom.usb.rc \
     init.recovery.qcom.rc \
     init.target.rc \
+    init.vbmeta_digest.rc \
     init.xiaomi.rc \
     ueventd.qcom.rc
 
