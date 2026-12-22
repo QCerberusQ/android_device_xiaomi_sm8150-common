@@ -102,6 +102,24 @@
         </activity>
 
         <activity
+            android:name=".sound.HifiSettingsActivity"
+            android:exported="false"
+            android:label="@string/hifi_title">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.sound" />
+            <meta-data
+                android:name="com.android.settings.icon"
+                android:resource="@drawable/ic_hifi" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/hifi_summary" />
+        </activity>
+
+        <activity
             android:name=".thermal.GameModeActivity"
             android:exported="false"
             android:label="@string/game_mode_title">
