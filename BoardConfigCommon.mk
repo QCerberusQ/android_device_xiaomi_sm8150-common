@@ -104,9 +104,11 @@ BOARD_KERNEL_CMDLINE += androidboot.init_fatal_reboot_target=recovery
 BOARD_KERNEL_CMDLINE += irqchip.gicv3_pseudo_nmi=1 hardlockup_all_cpu_backtrace=1
 # Only the boot image keeps the factory EFS copies (fsg, fsc) read-only; the
 # live modemst1/2 are writable like stock. The recovery must be able to write every
-# partition, so it gets the plain cmdline. mkbootimg uses the last --cmdline.
-BOARD_MKBOOTIMG_ARGS := --cmdline "$(BOARD_KERNEL_CMDLINE) androidboot.super_partition=system raphael.ro_parts=fsg,fsc"
-BOARD_RECOVERY_MKBOOTIMG_ARGS :=
+# partition, so it gets the cmdline without it. mkbootimg uses the last --cmdline.
+# The override is on the recovery side because soong_config.mk (Android 17 QPR2)
+# writes BOARD_MKBOOTIMG_ARGS to a JSON file unescaped, where quotes break it.
+BOARD_RECOVERY_MKBOOTIMG_ARGS := --cmdline "$(BOARD_KERNEL_CMDLINE) androidboot.super_partition=system"
+BOARD_KERNEL_CMDLINE += raphael.ro_parts=fsg,fsc
 ifneq ($(TARGET_IS_LEGACY),true)
 BOARD_KERNEL_IMAGE_NAME := Image
 else
