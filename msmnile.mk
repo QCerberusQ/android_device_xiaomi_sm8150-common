@@ -485,8 +485,13 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
     $(LOCAL_PATH)/wifi/WCNSS_qcom_cfg.ini:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/WCNSS_qcom_cfg.ini
 
-# Charger policy daemon (open source, vendor/qcom/opensource/hvdcp_opti).
-# Event driven: no wake alarms and no work while unplugged.
+# Charger policy daemon hvdcp_opti. Event driven: no wake alarms and no work
+# while unplugged. The built file from the vendor tree is used. To build it
+# from vendor/qcom/opensource/hvdcp_opti instead, add that repo to the tree and
+# export SM8150_OSS_FROM_SOURCE=true.
+ifneq ($(SM8150_OSS_FROM_SOURCE),true)
+PRODUCT_SOONG_NAMESPACES += vendor/xiaomi/sm8150-common/oss-prebuilts/hvdcp_opti
+endif
 PRODUCT_PACKAGES += \
     hvdcp_opti
 
